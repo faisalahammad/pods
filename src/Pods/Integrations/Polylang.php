@@ -434,15 +434,16 @@ class Polylang extends Integration {
 		}
 
 		// Get the language term object.
-		if ( function_exists( 'PLL' ) && isset( PLL()->model ) && method_exists( PLL()->model, 'get_language' ) ) {
+		// Use is_callable() as newer Polylang versions expose get_language() through __call().
+		if ( function_exists( 'PLL' ) && isset( PLL()->model ) && is_callable( [ PLL()->model, 'get_language' ] ) ) {
 			// Polylang 1.8 and newer.
 			$language = PLL()->model->get_language( $locale );
 		} else {
 			global $polylang;
-			if ( is_object( $polylang ) && isset( $polylang->model ) && method_exists( $polylang->model, 'get_language' ) ) {
+			if ( is_object( $polylang ) && isset( $polylang->model ) && is_callable( [ $polylang->model, 'get_language' ] ) ) {
 				// Polylang 1.2 - 1.7.x
 				$language = $polylang->model->get_language( $locale );
-			} elseif ( is_object( $polylang ) && method_exists( $polylang, 'get_language' ) ) {
+			} elseif ( is_object( $polylang ) && is_callable( [ $polylang, 'get_language' ] ) ) {
 				// Polylang 1.1.x and older.
 				$language = $polylang->get_language( $locale );
 			}
